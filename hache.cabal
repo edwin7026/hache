@@ -1,0 +1,32 @@
+cabal-version:      3.0
+name:               hache
+version:            0.0.1
+synopsis:           A parameterised CPU cache simulator
+description:
+  A single-core (extensible to multi-core) cache hierarchy simulator
+  with pluggable replacement policies and a thin memory bus abstraction.
+license:            MIT
+author:             Edwin
+maintainer:         Edwin
+category:           Hardware, Simulation
+build-type:         Simple
+
+library
+  hs-source-dirs:   src
+  exposed-modules:
+    Hache.CommonTypes
+    Hache.Cache
+    Hache.CPU
+  build-depends:
+    base        >= 4.14 && < 5,
+  default-language: Haskell2010
+  ghc-options: -Wall
+
+executable hache
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:
+    base,
+    hache
+  default-language: Haskell2010
+  ghc-options: -Wall
