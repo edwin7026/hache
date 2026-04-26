@@ -4,15 +4,6 @@ module Hache.CPU where
 import Hache.CommonTypes (Addr(..))
 import Hache.Cache
 
--- Request type and size of request
-data ReqType = Load | Store | Fetch deriving (Show)
-
--- Request Packet to DCache from Core
-data DataRequest = DataRequest
-    { addr      :: Addr
-    , reqType   :: ReqType
-    } deriving (Show)
-
 -- Just a list for dcache request buffer. Will be removed once we use
 -- stream
 dReqBufferLst :: [DataRequest]
